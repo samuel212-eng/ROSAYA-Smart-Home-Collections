@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ROSAYA Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="admin-body">
+    <header class="site-header admin-header">
+      <a class="brand" href="/">
+        <span class="brand-mark">R</span>
+        <span>ROSAYA Admin</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Storefront</a>
+        <a href="#products">Products</a>
+        <a href="#orders">Orders</a>
+        <a href="#deliveries">Deliveries</a>
+      </nav>
+    </header>
+
+    <main class="admin-shell">
+      <section class="admin-login" data-admin-login>
+        <p class="eyebrow">Admin login</p>
+        <h1>Manage ROSAYA</h1>
+        <label>Email <input type="email" data-admin-email value="admin@rosaya.local"></label>
+        <label>Password <input type="password" data-admin-password value="AdminPass123"></label>
+        <button class="button primary" type="button" data-admin-login-button>Login</button>
+        <p data-admin-message></p>
+      </section>
+
+      <section class="admin-dashboard" data-admin-dashboard hidden>
+        <div class="admin-title">
+          <div>
+            <p class="eyebrow">Dashboard</p>
+            <h1>Operations overview</h1>
+          </div>
+          <button class="button primary" type="button" data-admin-refresh>Refresh</button>
+        </div>
+        <div class="admin-stats" data-admin-stats></div>
+        <h2 id="products">Products and inventory</h2>
+        <div class="admin-table" data-admin-products></div>
+        <h2 id="orders">Orders</h2>
+        <div class="admin-table" data-admin-orders></div>
+        <h2 id="deliveries">Deliveries</h2>
+        <div class="admin-table" data-admin-deliveries></div>
+      </section>
+    </main>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

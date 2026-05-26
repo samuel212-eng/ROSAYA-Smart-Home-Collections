@@ -1,0 +1,11 @@
+C:\Users\Ayanga\Documents\Codex\2026-05-26\i-want-an-ecommerce-website\server.js:532
+        reject(new Error("Invalid JSON"));
+               ^
+
+Error: Invalid JSON
+    at IncomingMessage.<anonymous> (C:\Users\Ayanga\Documents\Codex\2026-05-26\i-want-an-ecommerce-website\server.js:532:16)
+    at IncomingMessage.emit (node:events:519:28)
+    at endReadableNT (node:internal/streams/readable:1698:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+
+Node.js v22.22.0

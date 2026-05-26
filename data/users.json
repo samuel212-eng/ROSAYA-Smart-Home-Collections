@@ -1,0 +1,10 @@
+[
+  {
+    "id": "usr_b04c5a4e971e4b72ab",
+    "name": "ROSAYA Admin",
+    "email": "admin@rosaya.local",
+    "role": "admin",
+    "passwordHash": "pbkdf2$e49aa41a14d3e0536c3782c0ea92c6a6$6b333d6eec76c89ddf889ed2e5724fa169e7d7824d0b85cebb8e58f37e02194a",
+    "createdAt": "2026-05-26T10:50:32.727Z"
+  }
+]
