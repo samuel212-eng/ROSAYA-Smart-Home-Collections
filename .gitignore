@@ -1,2 +1,11 @@
 .env
 node_modules/
+.env.local
+.env.production
+.next/
+dist/
+coverage/
+*.log
+server-error.log
+server-output.log
+*.tsbuildinfo

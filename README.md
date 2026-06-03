@@ -1,56 +1,117 @@
 # ROSAYA Smart Home Collections
 
-A static smart home ecommerce marketplace inspired by the broad shopping workflows of Jumia and Amazon, with its own ROSAYA brand direction.
+World-class ecommerce platform scaffold for premium smart home products. Built with Next.js, React, TypeScript, Tailwind CSS, Prisma, PostgreSQL, secure authentication, admin operations, payment provider architecture, AI features, SEO, and deployment tooling.
 
-Features:
-- Product search, category filters, price filter, deal filter, and ROSAYA Express filter
-- Product sorting by featured, price, rating, and discount
-- Product cards with seller, rating, sold count, discount, and delivery badges
-- Wishlist buttons, quick-view product modal, cart drawer, quantity controls, and checkout summary
-- Deals, category rail, room-builder, and support sections
-- User registration, login, sessions, and customer order history
-- Admin dashboard at `/admin.html`
-- JSON-backed product, order, payment, receipt, delivery, user, and session data
-- Inventory checks before checkout and stock reduction after paid M-Pesa callbacks
-- Persistent M-Pesa payment records and queued email/SMS receipt records
-- Delivery tracking records with tracking numbers
-- Basic production hardening: secure headers, protected data files, httpOnly cookies, password hashing, and API rate limiting
+## Stack
 
-## Running locally
+- Next.js App Router
+- React + TypeScript
+- Tailwind CSS + shadcn-style primitives
+- Framer Motion-ready component architecture
+- Prisma ORM
+- PostgreSQL
+- JWT/httpOnly cookie auth
+- Google OAuth-ready NextAuth schema
+- Stripe, PayPal, and M-Pesa service adapters
+- Kopo Kopo service adapter for STK Push, payment links, tills, paybill instructions, webhooks, and send-money transfers
+- Cloudinary/S3-ready media configuration
+- Vitest testing
+- Docker and GitHub Actions CI
+
+## Run Locally
 
 ```bash
-npm start
+npm install
+cp .env.example .env.local
+npx prisma migrate dev
+npm run seed
+npm run dev
 ```
 
-Then open `http://localhost:3000`.
-
-Admin dashboard:
+Open:
 
 ```text
-http://localhost:3000/admin.html
+http://localhost:3000
 ```
 
-Default local admin credentials are created if no admin exists:
+## Important Environment Variables
 
-```text
-Email: admin@rosaya.local
-Password: AdminPass123
+Set the values in `.env.local`:
+
+- `DATABASE_URL`
+- `DIRECT_URL`
+- `NEXTAUTH_SECRET`
+- `JWT_SECRET`
+- `GOOGLE_CLIENT_ID`
+- `GOOGLE_CLIENT_SECRET`
+- `STRIPE_SECRET_KEY`
+- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`
+- `STRIPE_WEBHOOK_SECRET`
+- `PAYPAL_CLIENT_ID`
+- `PAYPAL_CLIENT_SECRET`
+- `MPESA_CONSUMER_KEY`
+- `MPESA_CONSUMER_SECRET`
+- `MPESA_BUSINESS_SHORT_CODE`
+- `MPESA_PASS_KEY`
+- `MPESA_CALLBACK_URL`
+- `KOPOKOPO_CLIENT_ID`
+- `KOPOKOPO_CLIENT_SECRET`
+- `KOPOKOPO_TILL_NUMBER`
+- `KOPOKOPO_PAYBILL_NUMBER`
+- `KOPOKOPO_CALLBACK_URL`
+- `KOPOKOPO_SEND_MONEY_CALLBACK_URL`
+- `CLOUDINARY_*`
+- `OPENAI_API_KEY`
+- Email/SMS provider keys
+
+## Core Features
+
+- Premium responsive storefront
+- Product browsing, search, filters, detail pages, and category pages
+- Product variants, images, reviews, ratings, discounts, tags, and inventory
+- Cart and checkout architecture
+- User auth, dashboards, order history, wishlist, notifications
+- Admin analytics, product management, orders, users, inventory, coupons, delivery tracking
+- Stripe, PayPal, M-Pesa, and Kopo Kopo integration foundations
+- M-Pesa Daraja STK Push and webhook route
+- Kopo Kopo STK Push, payment link, till/paybill, webhook, and send-money routes
+- Stripe webhook route
+- AI recommendations, support assistant, product description and analytics insight services
+- Sitemap, robots, Open Graph metadata, canonical URLs
+- Docker, CI, testing, and deployment docs
+
+## Docs
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [API](docs/API.md)
+- [Deployment](docs/DEPLOYMENT.md)
+
+## Production Notes
+
+This is a professional production-grade scaffold, but production launch still requires:
+
+- Installing dependencies
+- Configuring real secrets
+- Provisioning PostgreSQL
+- Running migrations
+- Configuring payment provider dashboards
+- Setting public HTTPS webhook URLs
+- Connecting real email/SMS/image providers
+- Completing QA and security review
+- Adding real business policies and compliance copy
+
+## Verified Checks
+
+The scaffold has been verified with:
+
+```bash
+npx prisma generate
+npm run typecheck
+npx prisma validate
+npm run test
+npm run build
 ```
 
-Change these in `.env` before production.
+For `prisma validate` and `next build`, set `DATABASE_URL`. A real running PostgreSQL database is required for runtime product/category/admin pages.
 
-## M-Pesa setup
-
-1. Copy `.env.example` to `.env`.
-2. Add your Safaricom Daraja consumer key, consumer secret, Lipa na M-Pesa shortcode, passkey, and public callback URL.
-3. Use a public HTTPS callback URL for real STK callbacks. For local testing, expose your local server with a tunnel and set `MPESA_CALLBACK_URL` to `https://your-tunnel-domain/api/mpesa/callback`.
-
-The backend includes:
-- `POST /api/checkout/mpesa` to start an STK Push
-- `POST /api/mpesa/callback` to receive Daraja payment results
-- `GET /api/checkout/status/:checkoutRequestId` to let the frontend poll payment status
-- `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, and `GET /api/auth/me`
-- `GET /api/orders` for customer order history
-- `GET /api/admin/*` endpoints for products, orders, payments, deliveries, and dashboard summary
-
-Email/SMS receipt records are queued into `data/receipts.json`. To send real email or SMS, connect this queue to a provider such as SendGrid, Mailgun, Africa's Talking, Twilio, or Safaricom messaging APIs.
+For Supabase, use the pooler URL as `DATABASE_URL` and the direct database URL as `DIRECT_URL`. Prisma migrations use `DIRECT_URL`.
