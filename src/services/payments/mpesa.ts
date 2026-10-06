@@ -50,6 +50,30 @@ export async function startMpesaStkPush({
   return result as { MerchantRequestID: string; CheckoutRequestID: string; ResponseCode: string };
 }
 
+export type StkQueryOutcome = "PAID" | "FAILED" | "PENDING";
+
+/**
+ * Daraja callbacks are unsigned, so their body cannot be trusted on its own.
+ * This asks Safaricom directly for the authoritative result of an STK Push.
+ * Returns PENDING when the transaction is still processing or the query itself failed.
+ */
+export async function queryStkPushStatus(checkoutRequestId: string): Promise<{ outcome: StkQueryOutcome; raw: Record<string, unknown> }> {
+  const token = await getToken();
+  const timestamp = mpesaTimestamp();
+  const shortcode = required("MPESA_BUSINESS_SHORT_CODE");
+  const password = Buffer.from(`${shortcode}${required("MPESA_PASS_KEY")}${timestamp}`).toString("base64");
+
+  const response = await fetch(`${baseUrl}/mpesa/stkpushquery/v1/query`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ BusinessShortCode: shortcode, Password: password, Timestamp: timestamp, CheckoutRequestID: checkoutRequestId })
+  });
+  const raw = (await response.json().catch(() => ({}))) as Record<string, unknown>;
+
+  if (!response.ok || raw.ResponseCode !== "0" || raw.ResultCode === undefined) return { outcome: "PENDING", raw };
+  return { outcome: String(raw.ResultCode) === "0" ? "PAID" : "FAILED", raw };
+}
+
 async function getToken() {
   const credentials = Buffer.from(`${required("MPESA_CONSUMER_KEY")}:${required("MPESA_CONSUMER_SECRET")}`).toString("base64");
   const response = await fetch(`${baseUrl}/oauth/v1/generate?grant_type=client_credentials`, {

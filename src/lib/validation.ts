@@ -40,10 +40,27 @@ export const checkoutSchema = z.object({
       postalCode: z.string().optional()
     })
     .optional(),
-  items: z.array(z.object({ productId: z.string(), quantity: z.number().int().positive() })).min(1),
+  items: z.array(z.object({ productId: z.string().min(1).max(64), quantity: z.number().int().positive().max(50) })).min(1).max(50),
   couponCode: z.string().optional(),
   provider: z.enum(["STRIPE", "PAYPAL", "MPESA", "KOPOKOPO"]),
   kopokopoMethod: z.enum(["STK_PUSH", "PAYMENT_LINK", "MANUAL_TILL", "MANUAL_PAYBILL"]).optional()
+});
+
+export const adminProductSchema = z.object({
+  name: z.string().trim().min(2).max(160),
+  slug: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(160).optional(),
+  sku: z.string().trim().min(2).max(64),
+  description: z.string().trim().min(10).max(10_000),
+  price: z.coerce.number().int().positive().max(10_000_000),
+  compareAtPrice: z.coerce.number().int().positive().max(10_000_000).optional().nullable(),
+  images: z.array(z.string().url()).max(20).default([]),
+  colors: z.array(z.string().max(40)).max(30).default([]),
+  sizes: z.array(z.string().max(40)).max(30).default([]),
+  tags: z.array(z.string().max(40)).max(30).default([]),
+  categoryId: z.string().min(1),
+  brandId: z.string().min(1).optional().nullable(),
+  stock: z.coerce.number().int().min(0).max(1_000_000).default(0),
+  lowStockAt: z.coerce.number().int().min(0).max(1_000_000).default(10)
 });
 
 export const kopokopoSendMoneySchema = z.object({

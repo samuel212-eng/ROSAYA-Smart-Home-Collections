@@ -16,6 +16,7 @@ export function CheckoutForm() {
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
   const [provider, setProvider] = useState<Provider>("MPESA");
+  const [availableProviders, setAvailableProviders] = useState<Provider[] | null>(null);
   const [kopokopoMethod, setKopokopoMethod] = useState<KopoMethod>("STK_PUSH");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
@@ -30,6 +31,17 @@ export function CheckoutForm() {
       window.removeEventListener("rosaya-cart-updated", refresh);
       window.removeEventListener("storage", refresh);
     };
+  }, []);
+
+  useEffect(() => {
+    fetch("/api/checkout/providers")
+      .then((response) => response.json())
+      .then((data: { providers?: Provider[] }) => {
+        const providers = data.providers ?? [];
+        setAvailableProviders(providers);
+        if (providers.length) setProvider((current) => (providers.includes(current) ? current : providers[0]));
+      })
+      .catch(() => setAvailableProviders([]));
   }, []);
 
   const subtotal = useMemo(() => cartSubtotal(items), [items]);

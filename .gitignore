@@ -9,3 +9,6 @@ coverage/
 server-error.log
 server-output.log
 *.tsbuildinfo
+
+.idea/
+data/
